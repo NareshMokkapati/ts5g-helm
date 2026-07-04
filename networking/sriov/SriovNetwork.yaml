@@ -1,0 +1,9 @@
+apiVersion: sriovnetwork.openshift.io/v1
+kind: SriovNetwork
+metadata:
+  name: ts5g-upf-sriov
+  namespace: sriov-network-operator
+spec:
+  networkNamespace: ts5g
+  resourceName: sriov_netdevice
+  vlan: 0

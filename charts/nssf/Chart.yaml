@@ -1,0 +1,12 @@
+apiVersion: v2
+name: nssf
+description: TS5G Network Slice Selection Function Helm chart
+type: application
+version: 1.0.0
+appVersion: "20250917"
+keywords:
+  - ts5g
+  - 5g-core
+  - nssf
+maintainers:
+  - name: TS5G Platform Team

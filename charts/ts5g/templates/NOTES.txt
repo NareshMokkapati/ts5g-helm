@@ -1,0 +1,1 @@
+TS5G umbrella release {{ .Release.Name }} deployed in {{ .Release.Namespace }}.

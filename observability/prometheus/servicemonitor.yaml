@@ -1,0 +1,13 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: ts5g-all
+  namespace: monitoring
+spec:
+  namespaceSelector:
+    matchNames: [ts5g]
+  selector:
+    matchLabels:
+      app.kubernetes.io/part-of: ts5g
+  endpoints:
+    - port: metrics

@@ -1,0 +1,22 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-nf-communication
+  namespace: ts5g
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/part-of: ts5g
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/part-of: ts5g
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/part-of: ts5g
+    - to:
+        - namespaceSelector: {}

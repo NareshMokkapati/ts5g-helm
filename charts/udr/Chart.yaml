@@ -1,0 +1,12 @@
+apiVersion: v2
+name: udr
+description: TS5G Unified Data Repository Helm chart
+type: application
+version: 1.0.0
+appVersion: "20250917"
+keywords:
+  - ts5g
+  - 5g-core
+  - udr
+maintainers:
+  - name: TS5G Platform Team

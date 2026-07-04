@@ -1,0 +1,192 @@
+global:
+      namespace: ts5g
+      imageRegistry: 192.168.13.141:5000
+      imageTag: "20250917"
+      topology: monolithic
+      tls:
+        enabled: true
+      prometheus:
+        enabled: true
+
+mongodb:
+  enabled: true
+  replicaCount: 3
+  image:
+    registry: 192.168.13.141:5000
+    repository: mongo
+    tag: "7.0"
+  serviceMonitor:
+    enabled: true
+  autoscaling:
+    enabled: true
+  pdb:
+    enabled: true
+nrf:
+  enabled: true
+  replicaCount: 3
+  image:
+    registry: '192.168.13.141:5000'
+    repository: ts5g/nrf
+    tag: "20250917"
+  serviceMonitor:
+    enabled: true
+  autoscaling:
+    enabled: true
+  pdb:
+    enabled: true
+udr:
+  enabled: true
+  replicaCount: 2
+  image:
+    registry: '192.168.13.141:5000'
+    repository: ts5g/udr
+    tag: "20250917"
+  serviceMonitor:
+    enabled: true
+  autoscaling:
+    enabled: true
+  pdb:
+    enabled: true
+udm:
+  enabled: true
+  replicaCount: 2
+  image:
+    registry: '192.168.13.141:5000'
+    repository: ts5g/udm
+    tag: "20250917"
+  serviceMonitor:
+    enabled: true
+  autoscaling:
+    enabled: true
+  pdb:
+    enabled: true
+ausf:
+  enabled: true
+  replicaCount: 2
+  image:
+    registry: '192.168.13.141:5000'
+    repository: ts5g/ausf
+    tag: "20250917"
+  serviceMonitor:
+    enabled: true
+  autoscaling:
+    enabled: true
+  pdb:
+    enabled: true
+nssf:
+  enabled: true
+  replicaCount: 2
+  image:
+    registry: '192.168.13.141:5000'
+    repository: ts5g/nssf
+    tag: "20250917"
+  serviceMonitor:
+    enabled: true
+  autoscaling:
+    enabled: true
+  pdb:
+    enabled: true
+pcf:
+  enabled: true
+  replicaCount: 2
+  image:
+    registry: '192.168.13.141:5000'
+    repository: ts5g/pcf
+    tag: "20250917"
+  serviceMonitor:
+    enabled: true
+  autoscaling:
+    enabled: true
+  pdb:
+    enabled: true
+chf:
+  enabled: true
+  replicaCount: 2
+  image:
+    registry: '192.168.13.141:5000'
+    repository: ts5g/chf
+    tag: "20250917"
+  serviceMonitor:
+    enabled: true
+  autoscaling:
+    enabled: true
+  pdb:
+    enabled: true
+nef:
+  enabled: true
+  replicaCount: 2
+  image:
+    registry: '192.168.13.141:5000'
+    repository: ts5g/nef
+    tag: "20250917"
+  serviceMonitor:
+    enabled: true
+  autoscaling:
+    enabled: true
+  pdb:
+    enabled: true
+amf:
+  enabled: true
+  replicaCount: 2
+  image:
+    registry: '192.168.13.141:5000'
+    repository: ts5g/amf
+    tag: "20250917"
+  serviceMonitor:
+    enabled: true
+  autoscaling:
+    enabled: true
+  pdb:
+    enabled: true
+smf:
+  enabled: true
+  replicaCount: 2
+  image:
+    registry: '192.168.13.141:5000'
+    repository: ts5g/smf
+    tag: "20250917"
+  serviceMonitor:
+    enabled: true
+  autoscaling:
+    enabled: true
+  pdb:
+    enabled: true
+n3iwf:
+  enabled: true
+  replicaCount: 2
+  image:
+    registry: '192.168.13.141:5000'
+    repository: ts5g/n3iwf
+    tag: "20250917"
+  serviceMonitor:
+    enabled: true
+  autoscaling:
+    enabled: true
+  pdb:
+    enabled: true
+upf:
+  enabled: true
+  replicaCount: 1
+  image:
+    registry: '192.168.13.141:5000'
+    repository: ts5g/upf
+    tag: "20250917"
+  serviceMonitor:
+    enabled: true
+  autoscaling:
+    enabled: true
+  pdb:
+    enabled: true
+webui:
+  enabled: true
+  replicaCount: 2
+  image:
+    registry: '192.168.13.141:5000'
+    repository: ts5g/webui
+    tag: "20250917"
+  serviceMonitor:
+    enabled: true
+  autoscaling:
+    enabled: true
+  pdb:
+    enabled: true

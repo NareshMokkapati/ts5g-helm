@@ -1,0 +1,4 @@
+adminPassword: change-me
+sidecar:
+  dashboards:
+    enabled: true

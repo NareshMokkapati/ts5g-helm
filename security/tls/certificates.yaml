@@ -1,0 +1,11 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: ts5g-sbi
+  namespace: ts5g
+spec:
+  secretName: ts5g-sbi-tls
+  issuerRef:
+    name: ts5g-ca
+  dnsNames:
+    - '*.ts5g.svc.cluster.local'

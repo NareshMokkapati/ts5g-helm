@@ -1,0 +1,17 @@
+apiVersion: k8s.cni.cncf.io/v1
+kind: NetworkAttachmentDefinition
+metadata:
+  name: ts5g-n3
+  namespace: ts5g
+spec:
+  config: |
+    {
+      "cniVersion": "0.3.1",
+      "type": "macvlan",
+      "master": "ens103",
+      "mode": "bridge",
+      "ipam": {
+        "type": "whereabouts",
+        "range": "10.10.3.0/24"
+      }
+    }

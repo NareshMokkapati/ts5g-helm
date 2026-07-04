@@ -1,0 +1,16 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: ts5g-alerts
+  namespace: monitoring
+spec:
+  groups:
+    - name: ts5g.rules
+      rules:
+        - alert: TS5GPodDown
+          expr: up{namespace="ts5g"} == 0
+          for: 5m
+          labels:
+            severity: critical
+          annotations:
+            summary: TS5G scrape target down

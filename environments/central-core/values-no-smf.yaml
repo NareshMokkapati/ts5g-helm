@@ -1,0 +1,9 @@
+# Override for Scenario 3 central cluster.
+# Use together with environments/central-core/values.yaml when SMF is deployed
+# only in regional smf-upf-pair releases.
+global:
+  namespace: ts5g-core
+  topology: central-core-without-smf
+
+smf:
+  enabled: false

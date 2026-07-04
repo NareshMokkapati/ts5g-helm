@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "n3iwf.fullname" . }}-config
+  labels:
+    {{- include "n3iwf.labels" . | nindent 4 }}
+data:
+  {{ .Values.config.fileName }}: |
+{{ tpl (toYaml .Values.config.data) . | nindent 4 }}

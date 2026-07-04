@@ -1,0 +1,68 @@
+apiVersion: v2
+name: ts5g
+description: TS5G umbrella Helm chart for production 5G core deployments
+type: application
+version: 1.0.0
+appVersion: '20250917'
+keywords:
+- ts5g
+- 5g-core
+- kubernetes
+- helm
+dependencies:
+- name: mongodb
+  version: 1.0.0
+  repository: file://../mongodb
+  condition: mongodb.enabled
+- name: nrf
+  version: 1.0.0
+  repository: file://../nrf
+  condition: nrf.enabled
+- name: udr
+  version: 1.0.0
+  repository: file://../udr
+  condition: udr.enabled
+- name: udm
+  version: 1.0.0
+  repository: file://../udm
+  condition: udm.enabled
+- name: ausf
+  version: 1.0.0
+  repository: file://../ausf
+  condition: ausf.enabled
+- name: nssf
+  version: 1.0.0
+  repository: file://../nssf
+  condition: nssf.enabled
+- name: pcf
+  version: 1.0.0
+  repository: file://../pcf
+  condition: pcf.enabled
+- name: chf
+  version: 1.0.0
+  repository: file://../chf
+  condition: chf.enabled
+- name: nef
+  version: 1.0.0
+  repository: file://../nef
+  condition: nef.enabled
+- name: amf
+  version: 1.0.0
+  repository: file://../amf
+  condition: amf.enabled
+- name: smf
+  version: 1.0.0
+  repository: file://../smf
+  condition: smf.enabled
+- name: n3iwf
+  version: 1.0.0
+  repository: file://../n3iwf
+  condition: n3iwf.enabled
+- name: upf
+  version: 1.0.0
+  repository: file://../upf
+  condition: upf.enabled
+- name: webui
+  version: 1.0.0
+  repository: file://../webui
+  condition: webui.enabled

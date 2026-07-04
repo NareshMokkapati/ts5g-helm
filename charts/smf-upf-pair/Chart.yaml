@@ -1,0 +1,21 @@
+apiVersion: v2
+name: smf-upf-pair
+description: TS5G regional site umbrella chart containing one SMF and one UPF
+type: application
+version: 1.0.0
+appVersion: "20250917"
+keywords:
+  - ts5g
+  - 5g-core
+  - smf
+  - upf
+  - regional-site
+dependencies:
+  - name: smf
+    version: 1.0.0
+    repository: file://../smf
+    condition: smf.enabled
+  - name: upf
+    version: 1.0.0
+    repository: file://../upf
+    condition: upf.enabled

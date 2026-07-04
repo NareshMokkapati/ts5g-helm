@@ -1,0 +1,7 @@
+TS5G UDM deployed in namespace {{ .Release.Namespace }}.
+
+Service:
+  {{ include "udm.fullname" . }}.{{ .Release.Namespace }}.svc.cluster.local:{{ .Values.service.port }}
+
+Check pods:
+  kubectl get pods -n {{ .Release.Namespace }} -l app.kubernetes.io/component=udm

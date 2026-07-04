@@ -1,0 +1,165 @@
+replicaCount: 3
+image:
+  registry: 192.168.13.141:5000
+  repository: mongo
+  tag: "7.0"
+  pullPolicy: IfNotPresent
+imagePullSecrets: []
+nameOverride: ''
+fullnameOverride: ''
+serviceAccount:
+  create: true
+  annotations: {}
+  name: ''
+rbac:
+  create: true
+podAnnotations:
+  prometheus.io/scrape: 'true'
+  prometheus.io/port: '9090'
+  prometheus.io/path: /metrics
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 999
+  runAsGroup: 999
+  fsGroup: 999
+  seccompProfile:
+    type: RuntimeDefault
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: false
+  capabilities:
+    drop:
+    - ALL
+service:
+  type: ClusterIP
+  port: 27017
+  containerPort: 27017
+  metricsPort: 9090
+  extraPorts: []
+  annotations: {}
+config:
+  mountPath: /etc/ts5g
+  fileName: mongodb.yaml
+  data:
+    nfType: MONGODB
+    sbi:
+      scheme: http
+      bindAddress: 0.0.0.0
+      port: 27017
+      advertiseHost: '{{ include "mongodb.fullname" . }}'
+    nrf:
+      uri: http://{{ .Release.Name }}-nrf:8081
+    logging:
+      level: info
+      format: json
+    plmn:
+      mcc: '001'
+      mnc: '01'
+    slices:
+    - sst: 1
+      sd: '010203'
+env:
+  TS5G_CONFIG_FILE: /etc/ts5g/mongodb.yaml
+  TS5G_LOG_LEVEL: info
+secret:
+  enabled: true
+  type: Opaque
+  stringData:
+    tls.crt: ''
+    tls.key: ''
+    password: change-me
+externalSecretName: ''
+startup:
+  helmHook:
+    enabled: true
+    weight: '0'
+    deletePolicy: before-hook-creation
+  waitFor: []
+command:
+- mongod
+args:
+- --bind_ip_all
+livenessProbe:
+  tcpSocket:
+    port: mongodb
+  initialDelaySeconds: 30
+  periodSeconds: 10
+  timeoutSeconds: 3
+  failureThreshold: 6
+readinessProbe:
+  tcpSocket:
+    port: mongodb
+  initialDelaySeconds: 10
+  periodSeconds: 5
+  timeoutSeconds: 2
+  failureThreshold: 6
+startupProbe:
+  tcpSocket:
+    port: mongodb
+  initialDelaySeconds: 5
+  periodSeconds: 5
+  timeoutSeconds: 2
+  failureThreshold: 30
+resources:
+  requests:
+    cpu: 500m
+    memory: 1Gi
+  limits:
+    cpu: 1000m
+    memory: 2Gi
+autoscaling:
+  enabled: true
+  minReplicas: 3
+  maxReplicas: 9
+  targetCPUUtilizationPercentage: 70
+  targetMemoryUtilizationPercentage: 80
+pdb:
+  enabled: true
+  minAvailable: 2
+serviceMonitor:
+  enabled: true
+  interval: 30s
+  scrapeTimeout: 10s
+  labels: {}
+networkPolicy:
+  enabled: true
+  ingressFrom: []
+tls:
+  enabled: true
+  secretName: ''
+  caSecretName: ''
+persistence:
+  enabled: true
+  storageClassName: ''
+  accessMode: ReadWriteOnce
+  size: 50Gi
+  mountPath: /data/db
+networking:
+  hostNetwork: false
+  dnsPolicy: ClusterFirst
+multus:
+  enabled: false
+  networks: []
+sriov:
+  enabled: false
+  resourceName: ''
+hugepages:
+  enabled: false
+  size: 2Mi
+  amount: '0'
+dpdk:
+  enabled: false
+  socketMemory: '1024'
+  coreMask: '0x3'
+nodeSelector: {}
+tolerations: []
+affinity:
+  podAntiAffinity:
+    preferredDuringSchedulingIgnoredDuringExecution:
+    - weight: 100
+      podAffinityTerm:
+        labelSelector:
+          matchLabels:
+            app.kubernetes.io/name: mongodb
+            app.kubernetes.io/part-of: ts5g
+        topologyKey: kubernetes.io/hostname

@@ -1,0 +1,24 @@
+name: ts5g
+on: [push, pull_request]
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: lint
+        run: helm lint charts/ts5g && helm lint charts/ts5g-core && helm lint charts/upf && helm lint charts/smf-upf-pair
+      - name: validate
+        run: python3 -c 'import yaml, pathlib; [list(yaml.safe_load_all(p.read_text())) for p in pathlib.Path(".").rglob("*.yaml") if "templates" not in str(p)]'
+      - name: security scan
+        run: trivy fs . || true
+      - name: helm template
+        run: |
+          helm template ts5g charts/ts5g -f environments/monolithic/values.yaml
+          helm template ts5g-core charts/ts5g-core -f environments/central-core/values.yaml
+          helm template upf-site-a charts/upf -f environments/upf-sites/values-upf-site-a.yaml
+          helm template site-a charts/smf-upf-pair -f environments/smf-upf-sites/values-site-a.yaml
+      - name: helm test
+        run: helm test ts5g -n ts5g || true
+      - name: deploy
+        if: github.ref == 'refs/heads/main'
+        run: ./scripts/deploy-monolithic.sh

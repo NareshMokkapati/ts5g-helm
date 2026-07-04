@@ -1,0 +1,12 @@
+apiVersion: v2
+name: pcf
+description: TS5G Policy Control Function Helm chart
+type: application
+version: 1.0.0
+appVersion: "20250917"
+keywords:
+  - ts5g
+  - 5g-core
+  - pcf
+maintainers:
+  - name: TS5G Platform Team

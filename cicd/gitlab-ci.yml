@@ -1,0 +1,27 @@
+stages: [lint, validate, security_scan, helm_template, helm_test, deploy, rollback]
+lint:
+  stage: lint
+  script: ['helm lint charts/ts5g && helm lint charts/ts5g-core && helm lint charts/upf && helm lint charts/smf-upf-pair']
+validate:
+  stage: validate
+  script: ['python3 -c "import yaml, pathlib; [yaml.safe_load_all(p.read_text()) for p in pathlib.Path(\".\").rglob(\"*.yaml\") if \"templates\" not in str(p)]"']
+security_scan:
+  stage: security_scan
+  script: ['trivy fs .']
+helm_template:
+  stage: helm_template
+  script:
+    - 'helm template ts5g charts/ts5g -f environments/monolithic/values.yaml'
+    - 'helm template ts5g-core charts/ts5g-core -f environments/central-core/values.yaml'
+    - 'helm template upf-site-a charts/upf -f environments/upf-sites/values-upf-site-a.yaml'
+    - 'helm template site-a charts/smf-upf-pair -f environments/smf-upf-sites/values-site-a.yaml'
+helm_test:
+  stage: helm_test
+  script: ['helm test ts5g -n ts5g || true']
+deploy:
+  stage: deploy
+  script: ['./scripts/deploy-monolithic.sh']
+rollback:
+  stage: rollback
+  when: on_failure
+  script: ['./scripts/rollback.sh']

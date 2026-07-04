@@ -1,0 +1,12 @@
+apiVersion: v2
+name: udm
+description: TS5G Unified Data Management Helm chart
+type: application
+version: 1.0.0
+appVersion: "20250917"
+keywords:
+  - ts5g
+  - 5g-core
+  - udm
+maintainers:
+  - name: TS5G Platform Team

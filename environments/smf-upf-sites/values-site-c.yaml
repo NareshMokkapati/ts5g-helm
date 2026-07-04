@@ -1,0 +1,90 @@
+global:
+  namespace: ts5g-site-c
+  topology: smf-upf-site-c
+  imageRegistry: 192.168.13.141:5000
+  imageTag: "20250917"
+  tls:
+    enabled: true
+  prometheus:
+    enabled: true
+
+smf:
+  enabled: true
+  replicaCount: 1
+  config:
+    data:
+      nfType: SMF
+      nrf:
+        uri: http://nrf.ts5g-core.svc.cluster.local:8081
+      site:
+        name: site-c
+        dnn: internet-c
+        slices:
+          - sst: 1
+            sd: "010205"
+      upf:
+        nodeId: upf-c
+        n4Address: 10.20.0.23
+        pfcpEndpoint: 10.20.0.23:8805
+        pfcpPort: 8805
+      userPlane:
+        ipPools:
+          - cidr: 10.73.0.0/16
+  startup:
+    waitFor: []
+
+upf:
+  enabled: true
+  replicaCount: 1
+  config:
+    data:
+      nfType: UPF
+      nrf:
+        uri: http://nrf.ts5g-core.svc.cluster.local:8081
+      site:
+        name: site-c
+        dnn: internet-c
+        slices:
+          - sst: 1
+            sd: "010205"
+      interfaces:
+        n3:
+          address: 10.10.3.23
+          network: ts5g-n3
+        n4:
+          address: 10.20.0.23
+          network: ts5g-n4
+        n6:
+          address: 10.10.6.23
+          network: ts5g-n6
+      pfcp:
+        endpoint: 10.20.0.23:8805
+        listenAddress: 10.20.0.23
+        port: 8805
+      dnn: internet-c
+      ipPools:
+        - cidr: 10.73.0.0/16
+  startup:
+    waitFor:
+      - name: smf
+        host: ""
+        port: 8080
+  multus:
+    enabled: true
+    networks:
+      - ts5g-n3
+      - ts5g-n4
+      - ts5g-n6
+  sriov:
+    enabled: true
+    resourceName: intel.com/sriov_netdevice
+  hugepages:
+    enabled: true
+    size: 2Mi
+    amount: 1Gi
+  dpdk:
+    enabled: true
+    socketMemory: "1024"
+    coreMask: "0x3"
+  nodeSelector:
+    node-role.kubernetes.io/upf: "true"

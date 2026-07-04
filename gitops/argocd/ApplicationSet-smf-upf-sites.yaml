@@ -1,0 +1,26 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: ts5g-smf-upf-sites
+  namespace: argocd
+spec:
+  generators:
+    - list:
+        elements:
+          - site: site-a
+          - site: site-b
+          - site: site-c
+  template:
+    metadata:
+      name: 'ts5g-smf-upf-{{site}}'
+    spec:
+      project: default
+      source:
+        repoURL: https://git.example.com/platform/ts5g-helm.git
+        targetRevision: main
+        path: charts/smf-upf-pair
+        helm:
+          valueFiles: ['../../environments/smf-upf-sites/values-{{site}}.yaml']
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: 'ts5g-smf-upf-{{site}}'

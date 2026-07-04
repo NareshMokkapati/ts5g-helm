@@ -1,0 +1,22 @@
+# Production storage override for monolithic TS5G.
+# Use this in addition to environments/monolithic/values.yaml when the cluster
+# has a working dynamic StorageClass.
+#
+# Example:
+# helm upgrade --install ts5g ./charts/ts5g \
+#   -n ts5g --create-namespace \
+#   -f environments/monolithic/values.yaml \
+#   -f environments/monolithic/values-production-storage.yaml
+
+mongodb:
+  replicaCount: 3
+  autoscaling:
+    enabled: false
+  pdb:
+    enabled: true
+    minAvailable: 2
+  persistence:
+    enabled: true
+    storageClassName: "standard"
+    accessMode: ReadWriteOnce
+    size: 50Gi

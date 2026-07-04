@@ -1,0 +1,12 @@
+apiVersion: v2
+name: chf
+description: TS5G Charging Function Helm chart
+type: application
+version: 1.0.0
+appVersion: "20250917"
+keywords:
+  - ts5g
+  - 5g-core
+  - chf
+maintainers:
+  - name: TS5G Platform Team

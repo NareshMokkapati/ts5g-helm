@@ -1,0 +1,83 @@
+replicaCount: 1
+
+image:
+  registry: 192.168.13.141:5000
+  repository: ts5g/upf
+  tag: "20250917"
+  pullPolicy: IfNotPresent
+
+config:
+  data:
+    nfType: UPF
+    nrf:
+      uri: http://nrf.ts5g-core.svc.cluster.local:8081
+    smf:
+      n4Address: 10.20.0.13
+      pfcpEndpoint: 10.20.0.13:8805
+      pfcpPort: 8805
+    interfaces:
+      n3:
+        address: 10.10.3.13
+        network: ts5g-n3
+      n4:
+        address: 10.20.0.13
+        network: ts5g-n4
+      n6:
+        address: 10.10.6.13
+        network: ts5g-n6
+    dnn: internet-c
+    ipPools:
+      - cidr: 10.63.0.0/16
+    slices:
+      - sst: 1
+        sd: "010205"
+
+service:
+  type: ClusterIP
+  port: 8805
+  containerPort: 8805
+  metricsPort: 9090
+  extraPorts:
+    - name: n3
+      port: 2152
+      targetPort: 2152
+      protocol: UDP
+    - name: n4
+      port: 8805
+      targetPort: 8805
+      protocol: UDP
+
+startup:
+  waitFor: []
+
+multus:
+  enabled: true
+  networks:
+    - ts5g-n3
+    - ts5g-n4
+    - ts5g-n6
+
+sriov:
+  enabled: true
+  resourceName: intel.com/sriov_netdevice
+
+hugepages:
+  enabled: true
+  size: 2Mi
+  amount: 1Gi
+
+dpdk:
+  enabled: true
+  socketMemory: "1024"
+  coreMask: "0x3"
+
+resources:
+  requests:
+    cpu: 1000m
+    memory: 1Gi
+  limits:
+    cpu: 4000m
+    memory: 4Gi
+
+nodeSelector:
+  node-role.kubernetes.io/upf: "true"

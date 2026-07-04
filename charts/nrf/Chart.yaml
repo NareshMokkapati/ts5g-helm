@@ -1,0 +1,12 @@
+apiVersion: v2
+name: nrf
+description: TS5G Network Repository Function Helm chart
+type: application
+version: 1.0.0
+appVersion: "20250917"
+keywords:
+  - ts5g
+  - 5g-core
+  - nrf
+maintainers:
+  - name: TS5G Platform Team

@@ -1,0 +1,7 @@
+TS5G PCF deployed in namespace {{ .Release.Namespace }}.
+
+Service:
+  {{ include "pcf.fullname" . }}.{{ .Release.Namespace }}.svc.cluster.local:{{ .Values.service.port }}
+
+Check pods:
+  kubectl get pods -n {{ .Release.Namespace }} -l app.kubernetes.io/component=pcf

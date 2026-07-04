@@ -1,0 +1,12 @@
+apiVersion: v2
+name: mongodb
+description: TS5G MongoDB Data Store Helm chart
+type: application
+version: 1.0.0
+appVersion: "15.6.0"
+keywords:
+  - ts5g
+  - 5g-core
+  - mongodb
+maintainers:
+  - name: TS5G Platform Team

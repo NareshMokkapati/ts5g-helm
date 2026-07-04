@@ -1,0 +1,4 @@
+charts/ts5g/charts/
+charts/ts5g/Chart.lock
+*.tgz
+.DS_Store

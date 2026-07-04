@@ -1,0 +1,21 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-ran-and-upf-external
+  namespace: ts5g
+spec:
+  podSelector: {}
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+      ports:
+        - port: 38412
+          protocol: SCTP
+        - port: 2152
+          protocol: UDP
+        - port: 8805
+          protocol: UDP
+  egress:
+    - {}

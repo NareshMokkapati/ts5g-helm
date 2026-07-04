@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "ausf.fullname" . }}-config
+  labels:
+    {{- include "ausf.labels" . | nindent 4 }}
+data:
+  {{ .Values.config.fileName }}: |
+{{ tpl (toYaml .Values.config.data) . | nindent 4 }}

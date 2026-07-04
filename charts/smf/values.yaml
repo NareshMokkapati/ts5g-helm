@@ -1,0 +1,185 @@
+replicaCount: 2
+image:
+  registry: 192.168.13.141:5000
+  repository: ts5g/smf
+  tag: '20250917'
+  pullPolicy: IfNotPresent
+imagePullSecrets: []
+nameOverride: ''
+fullnameOverride: ''
+serviceAccount:
+  create: true
+  annotations: {}
+  name: ''
+rbac:
+  create: true
+podAnnotations:
+  prometheus.io/scrape: 'true'
+  prometheus.io/port: '9090'
+  prometheus.io/path: /metrics
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 1000
+  runAsGroup: 1000
+  fsGroup: 1000
+  seccompProfile:
+    type: RuntimeDefault
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: false
+  capabilities:
+    drop:
+    - ALL
+service:
+  type: ClusterIP
+  port: 8080
+  containerPort: 8080
+  metricsPort: 9090
+  extraPorts:
+  - name: n4
+    port: 8805
+    targetPort: 8805
+    protocol: UDP
+  annotations: {}
+config:
+  mountPath: /etc/ts5g
+  fileName: smf.yaml
+  data:
+    nfType: SMF
+    sbi:
+      scheme: http
+      bindAddress: 0.0.0.0
+      port: 8080
+      advertiseHost: '{{ include "smf.fullname" . }}'
+    nrf:
+      uri: http://{{ .Release.Name }}-nrf:8081
+    logging:
+      level: info
+      format: json
+    plmn:
+      mcc: '001'
+      mnc: '01'
+    slices:
+    - sst: 1
+      sd: '010203'
+    mongodb:
+      database: ts5g
+      url: mongodb://{{ .Release.Name }}-mongodb:27017/ts5g
+env:
+  TS5G_CONFIG_FILE: /etc/ts5g/smf.yaml
+  TS5G_LOG_LEVEL: info
+secret:
+  enabled: true
+  type: Opaque
+  stringData:
+    tls.crt: ''
+    tls.key: ''
+    password: change-me
+externalSecretName: ''
+startup:
+  helmHook:
+    enabled: true
+    weight: '100'
+    deletePolicy: before-hook-creation
+  waitFor:
+  - name: nrf
+    host: ''
+    port: 8081
+  - name: pcf
+    host: ''
+    port: 8080
+  - name: chf
+    host: ''
+    port: 8080
+  - name: udm
+    host: ''
+    port: 8080
+command: []
+args: []
+livenessProbe:
+  httpGet:
+    path: /healthz
+    port: http
+  initialDelaySeconds: 20
+  periodSeconds: 10
+  timeoutSeconds: 3
+  failureThreshold: 6
+readinessProbe:
+  httpGet:
+    path: /readyz
+    port: http
+  initialDelaySeconds: 10
+  periodSeconds: 5
+  timeoutSeconds: 2
+  failureThreshold: 6
+startupProbe:
+  httpGet:
+    path: /healthz
+    port: http
+  initialDelaySeconds: 5
+  periodSeconds: 5
+  timeoutSeconds: 2
+  failureThreshold: 30
+resources:
+  requests:
+    cpu: 500m
+    memory: 512Mi
+  limits:
+    cpu: 1000m
+    memory: 1Gi
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 6
+  targetCPUUtilizationPercentage: 70
+  targetMemoryUtilizationPercentage: 80
+pdb:
+  enabled: true
+  minAvailable: 1
+serviceMonitor:
+  enabled: true
+  interval: 30s
+  scrapeTimeout: 10s
+  labels: {}
+networkPolicy:
+  enabled: true
+  ingressFrom: []
+tls:
+  enabled: true
+  secretName: ''
+  caSecretName: ''
+persistence:
+  enabled: false
+  storageClassName: ''
+  accessMode: ReadWriteOnce
+  size: 1Gi
+  mountPath: /var/lib/ts5g
+networking:
+  hostNetwork: false
+  dnsPolicy: ClusterFirst
+multus:
+  enabled: false
+  networks: []
+sriov:
+  enabled: false
+  resourceName: ''
+hugepages:
+  enabled: false
+  size: 2Mi
+  amount: '0'
+dpdk:
+  enabled: false
+  socketMemory: '1024'
+  coreMask: '0x3'
+nodeSelector: {}
+tolerations: []
+affinity:
+  podAntiAffinity:
+    preferredDuringSchedulingIgnoredDuringExecution:
+    - weight: 100
+      podAffinityTerm:
+        labelSelector:
+          matchLabels:
+            app.kubernetes.io/name: smf
+            app.kubernetes.io/part-of: ts5g
+        topologyKey: kubernetes.io/hostname

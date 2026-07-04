@@ -1,0 +1,13 @@
+apiVersion: sriovnetwork.openshift.io/v1
+kind: SriovNetworkNodePolicy
+metadata:
+  name: ts5g-upf-sriov
+  namespace: sriov-network-operator
+spec:
+  resourceName: sriov_netdevice
+  nodeSelector:
+    feature.node.kubernetes.io/network-sriov.capable: "true"
+  numVfs: 8
+  nicSelector:
+    vendor: "8086"
+  deviceType: netdevice

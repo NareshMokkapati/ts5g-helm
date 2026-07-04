@@ -1,0 +1,36 @@
+global:
+  namespace: ts5g-core
+  topology: central-core
+  imageRegistry: 192.168.13.141:5000
+  imageTag: "20250917"
+  tls:
+    enabled: true
+  prometheus:
+    enabled: true
+
+mongodb:
+  enabled: true
+nrf:
+  enabled: true
+udr:
+  enabled: true
+udm:
+  enabled: true
+ausf:
+  enabled: true
+nssf:
+  enabled: true
+pcf:
+  enabled: true
+chf:
+  enabled: true
+nef:
+  enabled: true
+amf:
+  enabled: true
+smf:
+  enabled: true
+n3iwf:
+  enabled: true
+webui:
+  enabled: true

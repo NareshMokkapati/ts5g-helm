@@ -1,0 +1,12 @@
+apiVersion: v2
+name: webui
+description: TS5G Web Management UI Helm chart
+type: application
+version: 1.0.0
+appVersion: "20250917"
+keywords:
+  - ts5g
+  - 5g-core
+  - webui
+maintainers:
+  - name: TS5G Platform Team
